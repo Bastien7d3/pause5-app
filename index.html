@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pause5 — Bêta Android &amp; Guide d’installation</title>
+  <meta name="description" content="Téléchargez Pause5 v1.2.0 pour Android : bloquez vos réseaux sociaux par jetons de 5 minutes, avec override à maintien de 3 secondes traqué 100 % en local." />
+  <meta name="theme-color" content="#15803D" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0A0E0C" media="(prefers-color-scheme: dark)" />
+  <meta property="og:title" content="Pause5 — Bêta Android (v1.2.0)" />
+  <meta property="og:description" content="Reprenez le contrôle de vos réseaux sociaux : jetons quotidiens de 5 minutes, override à maintien de 3 secondes, 100 % hors-ligne." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand-inline" href="#top" id="brand-home">
+        <img src="./favicon.svg" alt="" width="28" height="28" />
+        <span>Pause5</span>
+      </a>
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Changer le thème">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+        <span id="theme-label">Thème</span>
+      </button>
+    </header>
+
+    <div class="ios-notice" id="ios-notice" role="status">
+      Cette bêta est disponible uniquement sur <strong>Android (8.0+)</strong> pour le moment. Ouvrez ce lien depuis un téléphone Android pour installer l’APK.
+    </div>
+
+    <main id="top">
+      <section class="hero">
+        <img class="hero-logo" src="./favicon.svg" alt="Logo Pause5" width="76" height="76" />
+        <h1>Pause5</h1>
+        <p class="hero-subtitle">
+          Bloquez vos réseaux sociaux par jetons quotidiens de 5 minutes. Besoin d’y accéder quand même ? Maintenez 3 secondes — c’est comptabilisé en local.
+        </p>
+        <div class="hero-actions">
+          <a class="btn-primary" id="download-apk" href="./Pause5-v1.2.apk" download="Pause5-v1.2.apk">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Télécharger Pause5 (Android · 1,2 Mo)</span>
+          </a>
+          <p class="hero-meta tnum">v1.2.0 · Android 8.0+ · 100 % local (zéro compte, zéro pub)</p>
+          <a class="hero-link" href="#guide">Voir le guide d’activation des permissions</a>
+        </div>
+      </section>
+
+      <section class="section" id="guide" aria-labelledby="guide-heading">
+        <div class="section-header">
+          <h2 class="section-title" id="guide-heading">Guide d’installation (2 min)</h2>
+          <span class="progress-label tnum" id="progress-label">0 / 4</span>
+        </div>
+
+        <div class="segmented" role="tablist" aria-label="Marque de votre téléphone Android">
+          <button type="button" class="seg-btn" role="tab" id="tab-samsung" data-brand="samsung" aria-selected="true">Samsung</button>
+          <button type="button" class="seg-btn" role="tab" id="tab-pixel" data-brand="pixel" aria-selected="false">Pixel / Android</button>
+          <button type="button" class="seg-btn" role="tab" id="tab-xiaomi" data-brand="xiaomi" aria-selected="false">Xiaomi / Autres</button>
+        </div>
+
+        <div class="card">
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+
+          <div class="step-row" data-step="1" id="step-1" role="checkbox" aria-checked="false" tabindex="0">
+            <span class="step-check" aria-hidden="true"></span>
+            <div class="step-body">
+              <div class="step-title">
+                <span class="step-num tnum">1.</span>
+                <span>Installer Pause5-v1.2.apk</span>
+              </div>
+              <p class="step-desc">
+                Téléchargez l’APK ci-dessus puis ouvrez-le. Si Android vous le demande, autorisez l’installation depuis votre navigateur (Chrome, Fichiers…).
+              </p>
+            </div>
+          </div>
+
+          <div class="step-row" data-step="2" id="step-2" role="checkbox" aria-checked="false" tabindex="0">
+            <span class="step-check" aria-hidden="true"></span>
+            <div class="step-body">
+              <div class="step-title">
+                <span class="step-num tnum">2.</span>
+                <span>Débloquer « Paramètres restreints »</span>
+              </div>
+              <p class="step-desc" id="step-2-desc"></p>
+              <div class="menu-diagram" aria-label="Schéma : ouvrir le menu des trois points puis Autoriser les paramètres restreints">
+                <div class="diag-bar">
+                  <div class="diag-bar-left">
+                    <span aria-hidden="true">←</span>
+                    <span id="diag-header-title">Infos appli</span>
+                  </div>
+                  <div class="diag-dots" aria-hidden="true">⋮</div>
+                </div>
+                <div class="diag-body">
+                  <div class="diag-app-hint">
+                    <img src="./favicon.svg" alt="" width="26" height="26" />
+                    <span>Pause5</span>
+                  </div>
+                  <div class="diag-menu">
+                    <div class="diag-item" id="diag-item-other">Désinstaller les mises à jour</div>
+                    <div class="diag-item active" id="diag-item-allow">Autoriser les paramètres restreints</div>
+                  </div>
+                </div>
+              </div>
+              <p class="step-tip" id="step-2-tip"></p>
+            </div>
+          </div>
+
+          <div class="step-row" data-step="3" id="step-3" role="checkbox" aria-checked="false" tabindex="0">
+            <span class="step-check" aria-hidden="true"></span>
+            <div class="step-body">
+              <div class="step-title">
+                <span class="step-num tnum">3.</span>
+                <span>Activer les 3 permissions dans Pause5</span>
+              </div>
+              <p class="step-desc">
+                Ouvrez <strong>Pause5</strong> et appuyez sur <strong>Activer</strong> pour : <strong>Accès aux données d’utilisation</strong> (le switch est maintenant débloqué), <strong>Superposition d’écran</strong> et <strong>Notifications</strong> (pour le chrono de 5 min et l’alerte à 30 s).
+              </p>
+            </div>
+          </div>
+
+          <div class="step-row" data-step="4" id="step-4" role="checkbox" aria-checked="false" tabindex="0">
+            <span class="step-check" aria-hidden="true"></span>
+            <div class="step-body">
+              <div class="step-title">
+                <span class="step-num tnum">4.</span>
+                <span>Désactiver l’économie de batterie</span>
+              </div>
+              <p class="step-desc" id="step-4-desc"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="apercu" aria-labelledby="sim-heading">
+        <div class="section-header">
+          <h2 class="section-title" id="sim-heading">Essayer le bouton Override (3 s)</h2>
+        </div>
+
+        <div class="card">
+          <div class="sim-wrap">
+            <div class="sim-pill" id="sim-pill">
+              <img src="./favicon.svg" alt="" width="16" height="16" />
+              <span id="sim-pill-text">En pause</span>
+            </div>
+
+            <div class="sim-icon" id="sim-icon">
+              <div class="sim-icon-inner" aria-hidden="true">I</div>
+            </div>
+
+            <h3 class="sim-app-name">Instagram</h3>
+            <p class="sim-copy" id="sim-copy">
+              Prenez un instant avant d’ouvrir une fenêtre de 5 minutes.
+            </p>
+
+            <div class="sim-stats">
+              <div>
+                <div class="sim-stat-val tnum" id="sim-tokens">1 / 1</div>
+                <div class="sim-stat-lbl">jeton restant</div>
+              </div>
+              <div class="sim-divider" aria-hidden="true"></div>
+              <div>
+                <div class="sim-stat-val neutral tnum" id="sim-overrides">0</div>
+                <div class="sim-stat-lbl">override du jour</div>
+              </div>
+            </div>
+
+            <div class="sim-actions">
+              <button type="button" class="btn-sim-close" id="sim-btn-close">Fermer</button>
+              <button type="button" class="btn-sim-token" id="sim-btn-token">Débloquer 5 minutes</button>
+              <button type="button" class="btn-hold" id="sim-btn-hold" hidden>
+                <span class="btn-hold-fill" id="sim-hold-fill"></span>
+                <span class="btn-hold-label tnum" id="sim-hold-label">Maintenir 3 s pour Override (+5 min)</span>
+              </button>
+            </div>
+
+            <p class="sim-feedback" id="sim-feedback" aria-live="polite">
+              Utilisez d’abord le jeton de 5 min pour tester l’appui long de 3 secondes.
+            </p>
+            <button type="button" class="sim-reset" id="sim-reset">Réinitialiser l’aperçu</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq" aria-labelledby="faq-heading">
+        <div class="section-header">
+          <h2 class="section-title" id="faq-heading">Questions fréquentes</h2>
+        </div>
+
+        <div class="card">
+          <details class="faq-item">
+            <summary>Pourquoi Android affiche « Paramètres restreints » ?</summary>
+            <div class="faq-body">
+              Depuis Android 13, Google grise automatiquement certaines permissions (comme les données d’utilisation) pour toute application installée hors Google Play Store afin de protéger les utilisateurs contre les arnaques. Pause5 étant en bêta privée avant publication Play Store, il suffit d’autoriser manuellement une seule fois via le menu <strong>⋮</strong> de la fiche application.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Est-ce que Pause5 lit mes messages ou envoie mes données ?</summary>
+            <div class="faq-body">
+              Non. L’APK ne déclare <strong>aucune permission Internet</strong> et n’utilise pas le service d’accessibilité. Vos jetons, vos overrides et votre historique restent stockés uniquement sur votre téléphone.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Vérifier l’intégrité de l’APK (SHA-256)</summary>
+            <div class="faq-body">
+              Empreinte SHA-256 officielle de <strong>Pause5-v1.2.apk</strong> (1,2 Mo) :
+              <div class="hash-row">
+                <code id="sha256-text">7a5bc660e5406177e764e2e4b2a314efc3eab8fbba7892032f0567a7e4e97abd</code>
+                <button type="button" class="btn-copy" id="btn-copy-sha">Copier</button>
+              </div>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Je ne vois pas les 3 points ⋮ sur Samsung One UI</summary>
+            <div class="faq-body">
+              Assurez-vous d’avoir <strong>d’abord touché la ligne grisée</strong> dans <em>Données d’utilisation → Pause5</em> pour déclencher le message d’erreur Android. Sans ce premier clic, One UI masque le menu <strong>⋮</strong> dans la fiche application. Vérifiez aussi que <em>Sécurité → Bloqueur automatique</em> est désactivé pendant le réglage.
+            </div>
+          </details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div>Pause5 v1.2.0 · Bêta Android · 100 % hors-ligne</div>
+      <div>Réinitialisation quotidienne des jetons à 04h00</div>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
